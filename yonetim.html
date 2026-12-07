@@ -284,6 +284,60 @@
           </div>
         </div>
 
+        <!-- 2027 Bütçe & Aidat Tahmin Simülatörü -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-1 h-4 rounded-full bg-gold"></span>
+              <h2 id="sim-title" class="text-sm font-bold text-navy">2027 Bütçe &amp; Aidat Simülatörü</h2>
+            </div>
+            <span id="sim-base-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Toplantı Aracı</span>
+          </div>
+          <div class="p-4 space-y-3.5 text-xs">
+            <div id="sim-base-info" class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 leading-relaxed">
+              Veriler yükleniyor...
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>Olası Yıllık Zam / Enflasyon Artışı</span>
+                  <span id="sim-zam-val" class="text-navy font-extrabold tabular">%35</span>
+                </div>
+                <input id="sim-zam" type="range" min="0" max="100" step="5" value="35" oninput="updateBudgetSimulator()"
+                  class="w-full accent-navy cursor-pointer">
+              </div>
+
+              <div>
+                <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                  <span>Beklenmedik Arıza / Yedek Akçe Payı</span>
+                  <span id="sim-yedek-val" class="text-navy font-extrabold tabular">%10</span>
+                </div>
+                <input id="sim-yedek" type="range" min="0" max="30" step="5" value="10" oninput="updateBudgetSimulator()"
+                  class="w-full accent-navy cursor-pointer">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <div class="text-[11px] font-semibold text-slate-500">%100 Ödemeye Göre</div>
+                <div id="sim-teorik" class="text-lg font-extrabold text-navy tabular mt-0.5">-</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">Her daire tam öderse</div>
+              </div>
+              <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+                <div class="text-[11px] font-semibold text-amber-800">Gerçekçi Öneri</div>
+                <div id="sim-gercekci" class="text-lg font-extrabold text-amber-900 tabular mt-0.5">-</div>
+                <div id="sim-oran-not" class="text-[10px] text-amber-800/80 mt-0.5">Tahsilat oranına göre</div>
+              </div>
+            </div>
+
+            <button type="button" onclick="copyBudgetProposal()"
+              class="w-full h-10 rounded-xl bg-navy hover:bg-navy-light text-gold-soft font-bold text-xs transition">
+              📋 2027 Aidat Teklif Metnini Kopyala
+            </button>
+          </div>
+        </div>
+
         <!-- Sistem Durumu Özeti -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-4 py-3 bg-gradient-to-b from-slate-50 to-slate-100/80 border-b border-slate-200 flex items-center justify-between">
@@ -501,6 +555,16 @@
                 <input id="cfg-email" type="email" placeholder="ornek@gmail.com"
                   class="flex-1 h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 font-medium">
                 <button type="button" onclick="saveQuickSetting('YONETICI_EMAIL', 'cfg-email')"
+                  class="px-3 h-10 rounded-xl bg-navy text-white font-bold">Kaydet</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">PDF Arşiv Klasör ID veya Drive Linki</label>
+              <div class="flex gap-1.5">
+                <input id="cfg-pdf-folder" type="text" placeholder="Boşsa otomatik oluşturulur ve ID buraya kaydolur..."
+                  class="flex-1 h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 font-mono text-[11px]">
+                <button type="button" onclick="saveQuickSetting('PDF_ARSIV_KLASOR_ID', 'cfg-pdf-folder')"
                   class="px-3 h-10 rounded-xl bg-navy text-white font-bold">Kaydet</button>
               </div>
             </div>
@@ -967,6 +1031,7 @@
       renderDebtList();
       renderVisitList();
       renderSystemStatus(sistem);
+      updateBudgetSimulator();
     }
 
     function jumpToCategory(cat) {
@@ -1390,6 +1455,7 @@
       document.getElementById("cfg-whatsapp").value = sistem.yonetimWhatsapp || "";
       document.getElementById("cfg-yil").value = sistem.aktifYil || "";
       document.getElementById("cfg-email").value = sistem.yoneticiEmail || "";
+      document.getElementById("cfg-pdf-folder").value = sistem.pdfArsivKlasorId || "";
       document.getElementById("btn-cfg-bildirim").textContent = "Ödeme Bildirimi: " + (sistem.odemeBildirimAktif ? "AÇIK ✓" : "KAPALI");
       document.getElementById("btn-cfg-log").textContent = "Ziyaret Logu: " + (sistem.ziyaretLogAktif ? "AÇIK ✓" : "KAPALI");
 
@@ -1662,6 +1728,67 @@
       a.click();
       document.body.removeChild(a);
       showToast("Özet görseli (.png) indirildi ✓");
+    }
+
+    // ── 2027 BÜTÇE & AİDAT TAHMİN SİMÜLATÖRÜ ──
+    let lastSimProposal = "";
+
+    function roundUp50(n) {
+      return Math.ceil(Math.max(0, n) / 50) * 50;
+    }
+
+    function updateBudgetSimulator() {
+      if (!adminData) return;
+      const ozet = adminData.ozet || {};
+      const kasa = adminData.kasa || {};
+      const kat = ozet.kategoriler || {};
+
+      const aktifYil = Number(ozet.yil) || 2026;
+      const yeniYil = aktifYil + 1;
+      const aktifAy = Math.max(1, Math.min(12, Number(ozet.aktifAy) || 12));
+      const aktifDaire = Math.max(1, (Number(ozet.toplamDaire) || 60) - (Number(kat.muaf) || 0));
+      const tahsilatOran = Math.max(40, Math.min(100, Number(ozet.tahsilatOran) || 85));
+      const mevcutAidat = Number(ozet.ortalamaAylikAidat) || 800;
+
+      const bazGider = Math.max(Number(kasa.giderSekmeToplam) || 0, Number(kasa.toplamGiden) || 0);
+      const yillikGider = aktifAy < 12 ? (bazGider / aktifAy) * 12 : bazGider;
+
+      const zamYuzde = Number(document.getElementById("sim-zam").value) || 0;
+      const yedekYuzde = Number(document.getElementById("sim-yedek").value) || 0;
+      document.getElementById("sim-zam-val").textContent = "%" + zamYuzde;
+      document.getElementById("sim-yedek-val").textContent = "%" + yedekYuzde;
+      document.getElementById("sim-title").textContent = `${yeniYil} Bütçe & Aidat Simülatörü`;
+
+      const hedefButce = yillikGider * (1 + zamYuzde / 100) * (1 + yedekYuzde / 100);
+      const teorikAylik = roundUp50(hedefButce / (12 * aktifDaire));
+      const gercekciAylik = roundUp50((hedefButce / (tahsilatOran / 100)) / (12 * aktifDaire));
+
+      document.getElementById("sim-base-info").innerHTML =
+        `<strong>${aktifYil} Baz Verisi:</strong> Yıllıklandırılmış gider <strong>${tl(Math.round(yillikGider))}</strong> · ` +
+        `Aktif daire: <strong>${aktifDaire}</strong> · Mevcut aidat: <strong>${tl(mevcutAidat)}</strong> · ` +
+        `Tahsilat oranı: <strong>%${tahsilatOran}</strong>`;
+
+      document.getElementById("sim-teorik").textContent = bazGider > 0 ? tl(teorikAylik) : "Gider yok";
+      document.getElementById("sim-gercekci").textContent = bazGider > 0 ? tl(gercekciAylik) : "Gider yok";
+      document.getElementById("sim-oran-not").textContent = `%${tahsilatOran} tahsilatla açık vermez`;
+
+      lastSimProposal =
+        `📊 *AYKENT SİTESİ ${yeniYil} AİDAT & BÜTÇE ÖNERİSİ*\n\n` +
+        `• ${aktifYil} Yıllıklandırılmış Gider: ${tl(Math.round(yillikGider))}\n` +
+        `• Öngörülen Zam/Enflasyon: %${zamYuzde}\n` +
+        `• Yedek Akçe / Arıza Payı: %${yedekYuzde}\n` +
+        `• ${yeniYil} Hedef Yıllık Bütçe: *${tl(Math.round(hedefButce))}*\n` +
+        `• Aidat Ödeyen Aktif Daire: ${aktifDaire} (Tahsilat oranı: %${tahsilatOran})\n\n` +
+        `✅ %100 Ödemeye Göre Aylık Aidat: *${tl(teorikAylik)}*\n` +
+        `⭐ Gerçekçi Aylık Aidat Önerisi: *${tl(gercekciAylik)}* (Mevcut: ${tl(mevcutAidat)})`;
+    }
+
+    function copyBudgetProposal() {
+      if (!lastSimProposal) {
+        showToast("Önce verilerin yüklenmesini bekleyin");
+        return;
+      }
+      copyToClipboard(lastSimProposal, "2027 bütçe teklifi kopyalandı ✓");
     }
   </script>
 </body>
