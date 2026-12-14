@@ -544,6 +544,7 @@
 
     /* YAZDIRMA (GENEL KURUL SUNUMU) */
     @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .topbar, .bottom-nav, .no-print, #toast { display: none !important; }
       body { background: #ffffff; }
       #app { padding-bottom: 0; }
