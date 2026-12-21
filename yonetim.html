@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Aykent Sitesi — Yönetim Paneli (v4.7.0)</title>
+  <title>Aykent Sitesi — Yönetim Paneli (v4.8.0)</title>
   <style>
     :root {
       --navy: #0e1d36;
@@ -519,7 +519,25 @@
       gap: 4px;
     }
 
-    /* ==================== GÖRSEL STÜDYOSU (v4.7.0) ==================== */
+    /* ==================== GÖRSEL STÜDYOSU (v4.8.0) ==================== */
+    .studio-cat-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #f1f5f9;
+      border-left: 4px solid var(--gold);
+      border-radius: 9px;
+      padding: 7px 11px;
+      margin: 12px 0 8px;
+    }
+    .studio-cat-hdr.pub {
+      background: #ecfdf5;
+      border-left-color: #16a34a;
+      color: #14532d;
+    }
     .studio-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -852,7 +870,7 @@
       <div class="card no-print">
         <div class="sec-head" style="margin-bottom:10px;">
           <div class="sec-title">Rapor Çıktıları &amp; Paylaşım Merkezi</div>
-          <button class="btn btn-gold btn-sm" onclick="studyoAc('ultraSade', false)">🎨 Tüm PNG Görsel Stüdyosu (8 Şablon) →</button>
+          <button class="btn btn-gold btn-sm" onclick="studyoAc('ultraSade', false)">🎨 Resmi PNG Görsel Stüdyosu (13 Şablon) →</button>
         </div>
         <div class="report-grid">
           <!-- 1. TÜR: DETAYLI YÖNETİM / GENEL KURUL PDF -->
@@ -1071,20 +1089,43 @@
       </div>
     </section>
 
-    <!-- ==================== 3. SEKME: GÖRSEL STÜDYOSU (v4.7.0) ==================== -->
+    <!-- ==================== 3. SEKME: GÖRSEL STÜDYOSU (v4.8.0) ==================== -->
     <section id="tab-gorseller" class="tab-panel">
       <div class="card">
         <div class="sec-head" style="margin-bottom:8px;">
-          <div class="sec-title">🎨 PNG Görsel Stüdyosu (Canlı Veri)</div>
-          <span class="pill pill-amber">8 Hazır Tasarım</span>
+          <div class="sec-title">🎨 Resmi PNG Görsel Stüdyosu (Canlı Veri)</div>
+          <span class="pill pill-green">8 Anonim Grup · 5 Yönetici</span>
         </div>
-        <div class="sec-sub">İstediğiniz şablona dokunun; canlı verilerden anında tarih/saat damgalı yüksek çözünürlüklü PNG oluşturup indirin, kopyalayın veya WhatsApp'tan paylaşın.</div>
+        <div class="sec-sub">WhatsApp grubunda güvenle paylaşabileceğiniz <strong>%100 anonim, resmi ve yıl sonu odaklı</strong> bültenler ile yönetici dahili raporlarını tek tıkla PNG olarak üretin.</div>
 
-        <!-- 8 ŞABLON BUTON IZGARASI -->
-        <div class="studio-grid" id="studioTemplateGrid"></div>
+        <!-- 1. GRUP: WHATSAPP GRUBU ANONİM & RESMİ BÜLTENLER -->
+        <div class="studio-cat-hdr pub">
+          <span>📢 Site WhatsApp Grubu — Anonim &amp; Resmi Bültenler (KVKK Uyumlu · İsimsiz)</span>
+          <span>8 Şablon</span>
+        </div>
+        <div class="studio-grid" id="studioPublicGrid"></div>
+
+        <!-- 2. GRUP: YÖNETİCİ DAHİLİ RAPORLARI -->
+        <div class="studio-cat-hdr">
+          <span>🏛️ Yönetici Dahili İstatistikleri (Sadece Yönetim İçin)</span>
+          <span>5 Şablon</span>
+        </div>
+        <div class="studio-grid" id="studioAdminGrid"></div>
 
         <!-- SEÇİLİ ŞABLONA GÖRE DİNAMİK SEÇENEKLER -->
         <div class="studio-opts" id="studioOptionsRow">
+          <div id="optToneWrap" style="display:none;">
+            <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">RESMİ DİL TONU</label>
+            <select id="stTone" class="input" style="padding:8px 10px;font-size:12.5px;" onchange="studyoOnizle()">
+              <option value="yilsonu">🟡 Yıl Sonu Kapanış (Net &amp; Acil)</option>
+              <option value="yasal">🔴 Yasal Süreç / KMK m. 20 Öncesi Son Çağrı</option>
+              <option value="standart">🟢 Standart Resmi Bilgilendirme</option>
+            </select>
+          </div>
+          <div id="optDeadlineWrap" style="display:none;">
+            <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">SON ÖDEME TARİHİ (GERİ SAYIM)</label>
+            <input id="stDeadline" class="input" style="padding:8px 10px;font-size:12.5px;" type="text" value="31.12.2026" placeholder="31.12.2026" oninput="studyoOnizleDebounced()" />
+          </div>
           <div id="optSortWrap">
             <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">SIRALAMA</label>
             <select id="stSort" class="input" style="padding:8px 10px;font-size:12.5px;" onchange="studyoOnizle()">
@@ -1129,7 +1170,7 @@
 
         <!-- OPSİYONEL ÖZEL ALT NOT -->
         <div style="margin-bottom:12px;">
-          <input id="stCustomNote" class="input" style="padding:8px 12px;font-size:12.5px;background:#f8fafc;" type="text" placeholder="📝 Görselin altına isteğe bağlı not ekleyin (örn: Son ödeme tarihi 25 Aralık'tır)..." oninput="studyoOnizleDebounced()" />
+          <input id="stCustomNote" class="input" style="padding:8px 12px;font-size:12.5px;background:#f8fafc;" type="text" placeholder="📝 Görselin altına isteğe bağlı ek duyuru notu yazın (boş bırakılabilir)..." oninput="studyoOnizleDebounced()" />
         </div>
 
         <!-- PAYLAŞIM & İNDİRME BUTONLARI -->
@@ -1333,7 +1374,7 @@
 
 <script>
 // =========================================================================
-// AYKENT SİTESİ — YÖNETİM PANELİ (v4.7.0)
+// AYKENT SİTESİ — YÖNETİM PANELİ (v4.8.0)
 // ⚠️ TEK AYAR: Canlı Aykent Apps Script Web Uygulaması (/exec) adresini buraya yapıştır.
 // =========================================================================
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbyYZv0MqrPYX2wCXQhiv83nZA8TfzhjN7QEP98LKQFGjUgnBjng96ngUxT_cLbH_W-L/exec';
@@ -2571,21 +2612,29 @@ function autoPdfToggle() {
 // Otomatik oturum geri yükleme
 
 // =========================================================================
-// 🎨 AYKENT PNG GÖRSEL STÜDYOSU — 8 HAZIR TASARIM MOTORU (v4.7.0)
+// 🎨 AYKENT RESMİ PNG GÖRSEL STÜDYOSU — 13 HAZIR TASARIM (v4.8.0)
 // =========================================================================
 const GORSEL_SABLONLARI = [
-  { id: 'ultraSade',    ico: '📄', ad: 'Ultra Sade Borç Listesi',   tag: 'Yönetici', pub: false, desc: 'Sadece tarih, sıralı daire/tutar ve genel toplam', opts: ['sort','scope','privacy'] },
-  { id: 'detayliBorc',  ico: '📊', ad: 'Detaylı Borç İstatistiği',  tag: 'Yönetici', pub: false, desc: '4 özet KPI, blok ara toplamları ve borç çubukları', opts: ['sort','scope','privacy'] },
-  { id: 'siteUyari',    ico: '📢', ad: 'Site Grubu Uyarı Afişi',    tag: 'Site Grubu', pub: true,  desc: 'Kasasız & fazlasız tahsilat özeti, uyarı + IBAN', opts: [] },
-  { id: 'kritikRisk',   ico: '🚨', ad: 'Kritik Gecikme & Takip',    tag: 'Yönetici', pub: false, desc: '3+/6+ ay gecikenler, tahmini ay ve giriş rozeti', opts: ['kritik','privacy'] },
-  { id: 'blokKarne',    ico: '🏗️', ad: 'Blok Tahsilat Karnesi',     tag: 'Site Grubu', pub: true,  desc: 'Bloklar arası oran kıyası ve en yüksek blok tacı', opts: [] },
-  { id: 'kasaGider',    ico: '💰', ad: 'Kasa & Gider Özeti',        tag: 'Yönetim',  pub: false, desc: 'Güncel kasa, mutabakat, kategoriler ve top 5 gider', opts: [] },
-  { id: 'tesekkur',     ico: '🏆', ad: 'Düzenli Ödeyenler Teşekkür',tag: 'Site Grubu', pub: true,  desc: 'Borçsuz komşular için pozitif teşekkür afişi', opts: ['tesekkur'] },
-  { id: 'ziyaretTakip', ico: '👁️', ad: 'Panel Erişim İstatistiği',  tag: 'Yönetici', pub: false, desc: 'Giren/girmeyen oranları ve borçlu+girmeyen listesi', opts: ['privacy'] }
+  // 📢 SİTE WHATSAPP GRUBU (ANONİM · KVKK UYUMLU · YIL SONU ODAKLI)
+  { id: 'yilSonuKapanis',  ico: '⏳', ad: 'Yıl Sonu Kapanış & Geri Sayım', tag: 'Anonim', pub: true,  desc: 'Son X gün sayacı, kapanacak borç + 3 adım kılavuz', opts: ['tone','deadline'] },
+  { id: 'kmkSonCagri',     ico: '⚖️', ad: 'Devir & KMK Öncesi Son Çağrı',  tag: 'Anonim', pub: true,  desc: 'Alacak yaşlandırma (% pay) + KMK m. 20 uyarısı',   opts: ['tone','deadline'] },
+  { id: 'kayitDogrulama',  ico: '🔎', ad: 'Dönem Sonu Kayıt Doğrulama',    tag: 'Anonim', pub: true,  desc: '1–2 aylık unutulmuş / açıklamasız EFT kontrolü',    opts: ['tone','deadline'] },
+  { id: 'hizmetEtkisi',    ico: '💡', ad: 'Aidat Dağılımı & Hizmet Etkisi',tag: 'Anonim', pub: true,  desc: '1 aidat nereye gidiyor + alacağın kaç aylık gideri',opts: ['tone','deadline'] },
+  { id: 'resmiOdemeKarti', ico: '🏦', ad: 'Resmi Hızlı Ödeme Kartı',       tag: 'Anonim', pub: true,  desc: 'Büyük IBAN, açıklama örneği + 3 adım kapanış',      opts: ['tone','deadline'] },
+  { id: 'siteUyari',       ico: '📢', ad: 'Genel Tahsilat & Uyarı Afişi',  tag: 'Anonim', pub: true,  desc: 'Kasasız & fazlasız tahsilat özeti, bloklar + IBAN', opts: [] },
+  { id: 'blokKarne',       ico: '🏗️', ad: 'Blok Tahsilat Karnesi',         tag: 'Anonim', pub: true,  desc: 'Bloklar arası oran kıyası ve en yüksek blok tacı',  opts: [] },
+  { id: 'tesekkur',        ico: '🏆', ad: 'Düzenli Ödeyenler Teşekkür',    tag: 'Anonim', pub: true,  desc: 'Borçsuz komşular için pozitif teşekkür afişi',      opts: ['tesekkur'] },
+
+  // 🏛️ YÖNETİCİ DAHİLİ RAPORLARI
+  { id: 'ultraSade',       ico: '📄', ad: 'Ultra Sade Borç Listesi',       tag: 'Yönetici', pub: false, desc: 'Sadece tarih, sıralı daire/tutar ve genel toplam',  opts: ['sort','scope','privacy'] },
+  { id: 'detayliBorc',     ico: '📊', ad: 'Detaylı Borç İstatistiği',      tag: 'Yönetici', pub: false, desc: '4 özet KPI, blok ara toplamları ve borç çubukları', opts: ['sort','scope','privacy'] },
+  { id: 'kritikRisk',      ico: '🚨', ad: 'Kritik Gecikme & Takip',        tag: 'Yönetici', pub: false, desc: '3+/6+ ay gecikenler, tahmini ay ve giriş rozeti',   opts: ['kritik','privacy'] },
+  { id: 'kasaGider',       ico: '💰', ad: 'Kasa & Gider Özeti',            tag: 'Yönetim',  pub: false, desc: 'Güncel kasa, mutabakat, kategoriler ve top 5 gider',opts: [] },
+  { id: 'ziyaretTakip',    ico: '👁️', ad: 'Panel Erişim İstatistiği',      tag: 'Yönetici', pub: false, desc: 'Giren/girmeyen oranları ve borçlu+girmeyen listesi',opts: ['privacy'] }
 ];
 
 let STUDIO = {
-  aktifId: 'ultraSade',
+  aktifId: 'yilSonuKapanis',
   sonCanvas: null,
   sonOzetMetin: '',
   sonMeta: '',
@@ -2605,19 +2654,160 @@ function fitEllipsis(ctx, text, maxW) {
   return t + '…';
 }
 
+function sonTarihBilgisiAl() {
+  const yil = (S.calc && S.calc.yil) || (S.data && S.data.ozet && S.data.ozet.yil) || new Date().getFullYear();
+  const inp = document.getElementById('stDeadline');
+  const raw = (inp && inp.value.trim()) || `31.12.${yil}`;
+  let hedef = new Date(yil, 11, 31);
+  const m = raw.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+  if (m) hedef = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+  const bugun = new Date();
+  const bMid = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate());
+  const hMid = new Date(hedef.getFullYear(), hedef.getMonth(), hedef.getDate());
+  const gun = Math.round((hMid - bMid) / 86400000);
+  const etiket = gun > 0 ? `SON ${gun} GÜN` : (gun === 0 ? 'BUGÜN SON GÜN' : 'YIL SONU KAPANIŞI');
+  const cumle = gun > 0
+    ? `${raw} hesap kapanışına ${gun} gün kaldı`
+    : (gun === 0 ? `${raw} — Hesap kapanışı için bugün son gün` : `${raw} dönem kapanışı`);
+  return { raw, gun, etiket, cumle, yil };
+}
+
+function resmiTonMetniAl(borcluSayi, deadlineInfo) {
+  const tone = (document.getElementById('stTone') && document.getElementById('stTone').value) || 'yilsonu';
+  const yil = deadlineInfo.yil;
+  if (tone === 'yasal') {
+    return {
+      renk: '#991b1b', bg: '#fef2f2', br: '#dc2626',
+      baslik: 'RESMİ HATIRLATMA · YIL SONU KAPANIŞI & KMK m. 20 UYARISI',
+      metin: `634 sayılı Kat Mülkiyeti Kanunu'nun 20. maddesi uyarınca, ${deadlineInfo.raw} tarihine kadar kapatılmayan aidat borçları yeni yıla devredilecek olup gecikme tazminatı ve yasal icra takip süreci başlatılmadan önce borçlu ${borcluSayi} dairemizin ödemelerini tamamlaması önemle ihtar ve rica olunur.`
+    };
+  }
+  if (tone === 'standart') {
+    return {
+      renk: '#1e3a5f', bg: '#eff6ff', br: '#2563eb',
+      baslik: 'RESMİ BİLGİLENDİRME · DÖNEM SONU MUTABAKAT',
+      metin: `${yil} mali yılı hesaplarının sağlıklı kapatılması ve ortak site hizmetlerinin kesintisiz devamı adına, açık bakiyesi bulunan ${borcluSayi} dairemizin ${deadlineInfo.raw} tarihine kadar ödemelerini tamamlaması önemle rica olunur.`
+    };
+  }
+  return {
+    renk: '#92400e', bg: '#fffbeb', br: '#d97706',
+    baslik: `YIL SONU HESAP KAPANIŞI · ${deadlineInfo.etiket}`,
+    metin: `${yil} yılı aidat defterleri ${deadlineInfo.raw} tarihinde dondurularak Genel Kurul resmi arşivine işlenecektir. Yeni yıla devir borcu kalmaması adına açık bakiyesi bulunan ${borcluSayi} dairemizin ödemelerini bir an önce tamamlamaları önemle rica olunur.`
+  };
+}
+
+function resmiUstBantCiz(ctx, W, siteAdi, ustEtiket, anaBaslik, altSatir, sagRozet, temaRenk1, temaRenk2) {
+  const H = 205;
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, temaRenk1 || '#0b182e');
+  grad.addColorStop(1, temaRenk2 || '#172d52');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H - 7);
+  ctx.fillStyle = '#d4a843';
+  ctx.fillRect(0, H - 7, W, 7);
+
+  ctx.fillStyle = '#f4d47c';
+  ctx.font = '800 18px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`${siteAdi.toLocaleUpperCase('tr-TR')} YÖNETİMİ · ${ustEtiket}`, 50, 50);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 38px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(fitEllipsis(ctx, anaBaslik, sagRozet ? W - 330 : W - 100), 50, 110);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 19px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(altSatir, 50, 158);
+
+  if (sagRozet) {
+    const rw = 248, rh = 92, rx = W - rw - 48, ry = 54;
+    roundRectPath(ctx, rx, ry, rw, rh, 16);
+    ctx.fillStyle = sagRozet.bg || '#dc2626'; ctx.fill();
+    ctx.strokeStyle = '#f4d47c'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f4d47c';
+    ctx.font = '800 14px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(sagRozet.ust || 'YIL SONUNA', rx + rw / 2, ry + 30);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 31px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(sagRozet.ana, rx + rw / 2, ry + 70);
+    ctx.textAlign = 'left';
+  }
+  return H;
+}
+
+function yapilacaklar3AdimCiz(ctx, W, y, deadlineRaw) {
+  const h = 232;
+  roundRectPath(ctx, 48, y, W - 96, h, 20);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
+
+  roundRectPath(ctx, 48, y, W - 96, 48, 20);
+  ctx.fillStyle = '#0e1d36'; ctx.fill();
+  ctx.fillRect(48, y + 28, W - 96, 20);
+
+  ctx.fillStyle = '#f4d47c';
+  ctx.font = '800 19px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`BORÇLARIN KAPANMASI İÇİN YAPILMASI GEREKENLER (SON TARİH: ${deadlineRaw})`, 70, y + 31);
+
+  const adimlar = [
+    { no: '1', b: 'Kişisel Linkinizden Güncel Durumunuzu Kontrol Edin', s: 'Size özel aidat takip bağlantısından 2026 ve varsa geçmiş yıl devir bakiyenizi 5 saniyede doğrulayın.' },
+    { no: '2', b: 'IBAN Üzerinden Daire Bilgili Havale / EFT Yapın', s: 'Açıklama alanına mutlaka "BLOK + DAİRE NO + AD SOYAD AİDAT" yazarak ödemenizi tamamlayın.' },
+    { no: '3', b: '"Ödeme Yaptım, Haber Ver" Düğmesine Basın', s: 'Ödeme sonrası paneldeki bildirim butonunu kullanarak kaydınızın yıl sonu kapanışına hızla işlenmesini sağlayın.' }
+  ];
+  let ay = y + 72;
+  adimlar.forEach(a => {
+    roundRectPath(ctx, 68, ay - 6, 36, 36, 10);
+    ctx.fillStyle = '#0e1d36'; ctx.fill();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#f4d47c';
+    ctx.font = '900 19px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(a.no, 86, ay + 19);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#0f172a'; ctx.font = '800 19px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(a.b, 120, ay + 12);
+    ctx.fillStyle = '#475569'; ctx.font = '600 15.5px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(fitEllipsis(ctx, a.s, W - 184), 120, ay + 34);
+    ay += 54;
+  });
+  return y + h + 18;
+}
+
+function resmiAltIbanVeKvkkCiz(ctx, W, y, sis, siteAdi, ts) {
+  // IBAN Kutusu
+  roundRectPath(ctx, 48, y, W - 96, 94, 16);
+  ctx.fillStyle = '#0e1d36'; ctx.fill();
+  ctx.fillStyle = '#f4d47c'; ctx.font = '800 17px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`BANKA ALICI: ${sis.odemeAlici || siteAdi + ' Yönetimi'}`, 74, y + 34);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 23px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`IBAN: ${sis.odemeIban || '-'}`, 74, y + 70);
+  y += 108;
+
+  // KVKK & Belge Alt Şeridi
+  ctx.fillStyle = '#475569'; ctx.font = '600 14.5px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`6698 sayılı KVKK gereği sakin ve daire bilgileri anonim tutulmuştur · ${siteAdi} Yönetimi · ${ts}`, 50, y + 18);
+  return y + 36;
+}
+
 function studyoHazirla() {
-  const grid = document.getElementById('studioTemplateGrid');
-  if (grid) {
-    grid.innerHTML = GORSEL_SABLONLARI.map(t => `
-      <button type="button" class="tpl-btn ${t.id === STUDIO.aktifId ? 'active' : ''}" onclick="studyoSablonSec('${t.id}')">
-        <div class="tpl-top">
-          <span class="tpl-ico">${t.ico}</span>
-          <span class="tpl-tag ${t.pub ? 'pub' : ''}">${esc(t.tag)}</span>
-        </div>
-        <div class="tpl-name">${esc(t.ad)}</div>
-        <div class="tpl-desc">${esc(t.desc)}</div>
-      </button>
-    `).join('');
+  const renderList = (items) => items.map(t => `
+    <button type="button" class="tpl-btn ${t.id === STUDIO.aktifId ? 'active' : ''}" onclick="studyoSablonSec('${t.id}')">
+      <div class="tpl-top">
+        <span class="tpl-ico">${t.ico}</span>
+        <span class="tpl-tag ${t.pub ? 'pub' : ''}">${esc(t.tag)}</span>
+      </div>
+      <div class="tpl-name">${esc(t.ad)}</div>
+      <div class="tpl-desc">${esc(t.desc)}</div>
+    </button>
+  `).join('');
+
+  const pGrid = document.getElementById('studioPublicGrid');
+  if (pGrid) pGrid.innerHTML = renderList(GORSEL_SABLONLARI.filter(x => x.pub));
+  const aGrid = document.getElementById('studioAdminGrid');
+  if (aGrid) aGrid.innerHTML = renderList(GORSEL_SABLONLARI.filter(x => !x.pub));
+
+  const dInp = document.getElementById('stDeadline');
+  if (dInp && !dInp.dataset.touched && S.calc && S.calc.yil) {
+    dInp.value = `31.12.${S.calc.yil}`;
   }
 
   const sel = document.getElementById('stScope');
@@ -2641,6 +2831,8 @@ function studyoSecenekleriGuncelle() {
   const tpl = GORSEL_SABLONLARI.find(t => t.id === STUDIO.aktifId) || GORSEL_SABLONLARI[0];
   const opts = tpl.opts || [];
   const toggle = (id, show) => { const el = document.getElementById(id); if (el) el.style.display = show ? 'block' : 'none'; };
+  toggle('optToneWrap', opts.includes('tone'));
+  toggle('optDeadlineWrap', opts.includes('deadline'));
   toggle('optSortWrap', opts.includes('sort'));
   toggle('optScopeWrap', opts.includes('scope'));
   toggle('optPrivacyWrap', opts.includes('privacy'));
@@ -2673,6 +2865,8 @@ function studyoAc(sablonId, tabloSiralamasiniAl) {
 }
 
 function studyoOnizleDebounced() {
+  const dInp = document.getElementById('stDeadline');
+  if (dInp && document.activeElement === dInp) dInp.dataset.touched = '1';
   clearTimeout(STUDIO.debounceTimer);
   STUDIO.debounceTimer = setTimeout(() => studyoOnizle(), 260);
 }
@@ -2720,7 +2914,7 @@ function ozelNotCiz(ctx, W, y, noteText) {
   ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = '#92400e';
   ctx.font = '700 18px -apple-system, Segoe UI, Arial, sans-serif';
-  ctx.fillText(fitEllipsis(ctx, '📝 Not: ' + txt, W - 136), 68, y + 35);
+  ctx.fillText(fitEllipsis(ctx, '📝 Yönetim Notu: ' + txt, W - 136), 68, y + 35);
   return y + 72;
 }
 
@@ -2728,6 +2922,380 @@ function tarihSaatSimdi() {
   const now = new Date();
   return now.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' +
          now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+}
+
+// =========================================================================
+// 📢 5 YENİ RESMİ & ANONİM YIL SONU BÜLTENİ (v4.8.0)
+// =========================================================================
+
+// YENİ A: ⏳ YIL SONU HESAP KAPANIŞI & GERİ SAYIM BÜLTENİ
+function canvasYilSonuKapanis() {
+  const d = S.data || {}, ozet = d.ozet || {}, sis = d.sistem || {}, c = S.calc || {};
+  const kat = ozet.kategoriler || {};
+  const siteAdi = ozet.siteAdi || sis.siteAdi || 'Aykent Sitesi';
+  const dl = sonTarihBilgisiAl();
+  const borcluSayi = (kat.borclu || 0) + (kat.yilTamamDevirVar || 0);
+  const borcsuzSayi = kat.borcsuz || 0;
+  const ton = resmiTonMetniAl(borcluSayi, dl);
+  const customNote = (document.getElementById('stCustomNote') && document.getElementById('stCustomNote').value.trim()) || '';
+  const ts = tarihSaatSimdi();
+
+  const W = 1080, H = customNote ? 1375 : 1300;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+  let y = resmiUstBantCiz(
+    ctx, W, siteAdi, 'RESMİ YIL SONU BÜLTENİ',
+    `${dl.yil} Hesap Kapanış Duyurusu`,
+    `📅 Bülten Tarihi: ${ts}   ·   Hedef Kapanış: ${dl.raw}`,
+    { ust: 'YIL SONUNA', ana: dl.etiket, bg: dl.gun <= 10 ? '#b91c1c' : '#d97706' }
+  ) + 24;
+
+  // 1. Büyük Hedef & Sosyal Kanıt Kartı
+  roundRectPath(ctx, 48, y, W - 96, 178, 20);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#64748b'; ctx.font = '800 18px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`${dl.yil} AİDAT TAHSİLAT DURUMU (%100 KAPANIŞ HEDEFİ)`, 76, y + 42);
+  ctx.fillStyle = '#0e1d36'; ctx.font = '900 58px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(yuzde(c.oranYil), 76, y + 108);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#15803d'; ctx.font = '800 22px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`✓ ${borcsuzSayi} Daire Hesabını Kapattı`, W - 76, y + 72);
+  ctx.fillStyle = '#dc2626'; ctx.font = '800 20px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`! Kapanış Bekleyen: ${borcluSayi} Daire`, W - 76, y + 106);
+  ctx.textAlign = 'left';
+
+  roundRectPath(ctx, 76, y + 132, W - 152, 20, 10); ctx.fillStyle = '#e2e8f0'; ctx.fill();
+  const pw = Math.max(20, ((W - 152) * Math.min(100, c.oranYil || 0)) / 100);
+  const pg = ctx.createLinearGradient(76, 0, 76 + pw, 0); pg.addColorStop(0, '#16a34a'); pg.addColorStop(1, '#d4a843');
+  roundRectPath(ctx, 76, y + 132, pw, 20, 10); ctx.fillStyle = pg; ctx.fill();
+  y += 200;
+
+  // 2. 3 Kapanış Kutusu (Kasasız / Fazlasız)
+  const w3 = (W - 96 - 28) / 3;
+  [
+    { lbl: `${dl.yil} Kapanacak Borç`, val: tl(c.yilBorc), sub: 'Cari yıl açık bakiye', bg: '#fff5f5', br: '#fecaca', vc: '#dc2626' },
+    { lbl: 'Geçmiş Yıl Devri', val: tl(c.devirBorc), sub: 'Önceki yıldan kalan', bg: '#fffbeb', br: '#fde68a', vc: '#b45309' },
+    { lbl: 'Toplam Kapanacak Alacak', val: tl(ozet.toplamAlacak), sub: `${borcluSayi} açık hesap toplamı`, bg: '#ffffff', br: '#cbd5e1', vc: '#0e1d36' }
+  ].forEach((k, idx) => {
+    const x = 48 + idx * (w3 + 14);
+    roundRectPath(ctx, x, y, w3, 134, 18); ctx.fillStyle = k.bg; ctx.fill(); ctx.strokeStyle = k.br; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '800 17px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(k.lbl, x + 20, y + 38);
+    ctx.fillStyle = k.vc; ctx.font = '900 32px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(fitEllipsis(ctx, k.val, w3 - 34), x + 20, y + 84);
+    ctx.fillStyle = '#64748b'; ctx.font = '600 15px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(k.sub, x + 20, y + 114);
+  });
+  y += 156;
+
+  // 3. Resmi Ton Kutusu
+  roundRectPath(ctx, 48, y, W - 96, 152, 18);
+  ctx.fillStyle = ton.bg; ctx.fill(); ctx.strokeStyle = ton.br; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = ton.renk; ctx.font = '900 20px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(ton.baslik, 74, y + 40);
+  ctx.fillStyle = '#1e293b'; ctx.font = '600 19px -apple-system, Segoe UI, Arial, sans-serif';
+  wrapTextLines(ctx, ton.metin, W - 148).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 74, y + 76 + i * 28));
+  y += 172;
+
+  // 4. Yapılması Gerekenler (3 Adım)
+  y = yapilacaklar3AdimCiz(ctx, W, y, dl.raw);
+  y = ozelNotCiz(ctx, W, y, customNote);
+  resmiAltIbanVeKvkkCiz(ctx, W, y, sis, siteAdi, ts);
+
+  const metin = `⏳ *${siteAdi} YÖNETİMİ — ${dl.yil} YIL SONU HESAP KAPANIŞI (${dl.etiket})*\n📅 ${ts} · Son Tarih: *${dl.raw}*\n━━━━━━━━━━━━━━━━━━━━\n📊 *Genel Tahsilat Oranı:* ${yuzde(c.oranYil)} (${borcsuzSayi} daire tamamlandı)\n⚠️ *Kapanış Bekleyen:* ${borcluSayi} daire · Toplam Alacak: *${tl(ozet.toplamAlacak)}*\n\n${ton.metin}\n\n✅ *Yılbaşına Kadar Yapılması Gerekenler:*\n1️⃣ Kişisel aidat takip linkinizden güncel borcunuzu kontrol edin.\n2️⃣ Açıklamaya *Blok, Daire No ve Ad Soyad* yazarak IBAN'a ödemenizi yapın.\n3️⃣ Paneldeki *"Ödeme Yaptım, Haber Ver"* butonuna basın.\n\n🏦 *Alıcı:* ${sis.odemeAlici || siteAdi}\n💳 *IBAN:* ${sis.odemeIban || '-'}`;
+  return { canvas, metin, meta: `Yıl Sonu Kapanış · ${dl.etiket} (${dl.raw}) · ${borcluSayi} açık hesap` };
+}
+
+// YENİ B: ⚖️ ANONİM ALACAK YAŞLANDIRMA & KMK ÖNCESİ SON ÇAĞRI
+function canvasKmkSonCagri() {
+  const d = S.data || {}, ozet = d.ozet || {}, sis = d.sistem || {}, c = S.calc || {};
+  const siteAdi = ozet.siteAdi || sis.siteAdi || 'Aykent Sitesi';
+  const ortAidat = Math.max(1, Number(ozet.ortalamaAylikAidat) || 800);
+  const dl = sonTarihBilgisiAl();
+  const customNote = (document.getElementById('stCustomNote') && document.getElementById('stCustomNote').value.trim()) || '';
+  const ts = tarihSaatSimdi();
+
+  // Gerçek TL ve Daire bazlı yaşlandırma hesapla
+  const grp = {
+    k1: { ad: '1–2 Ay Gecikme (Kısa Vadeli)', adet: 0, tl: 0, clr: '#2563eb' },
+    k3: { ad: '3–5 Ay Gecikme (Orta Risk)',   adet: 0, tl: 0, clr: '#d97706' },
+    k6: { ad: '6+ Ay Gecikme (Yasal Takip Riski)', adet: 0, tl: 0, clr: '#dc2626' }
+  };
+  let topBorclu = 0, topAlacak = 0;
+  (d.daireler || []).forEach(x => {
+    const tb = Math.max(0, Number(x.toplamBorc) || 0);
+    if (tb <= 0) return;
+    topBorclu++; topAlacak += tb;
+    const ay = tb / ortAidat;
+    if (ay > 5.1) { grp.k6.adet++; grp.k6.tl += tb; }
+    else if (ay > 2.1) { grp.k3.adet++; grp.k3.tl += tb; }
+    else { grp.k1.adet++; grp.k1.tl += tb; }
+  });
+  const payRef = Math.max(1, topAlacak);
+  const kritikPay = Math.round(((grp.k3.tl + grp.k6.tl) / payRef) * 100);
+  const ton = resmiTonMetniAl(topBorclu, dl);
+
+  const W = 1080, H = customNote ? 1390 : 1315;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+  let y = resmiUstBantCiz(
+    ctx, W, siteAdi, 'ANONİM ALACAK YAŞLANDIRMA & KMK UYARISI',
+    'Devir & Yasal Süreç Öncesi Son Çağrı',
+    `📅 ${ts}   ·   Son Ödeme Tarihi: ${dl.raw}   ·   Toplam Açık: ${topBorclu} Daire`,
+    { ust: 'KAPANMAYA', ana: dl.etiket, bg: '#991b1b' }, '#1e1b2e', '#450a0a'
+  ) + 24;
+
+  // Yaşlandırma Kartı
+  roundRectPath(ctx, 48, y, W - 96, 336, 20);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#0e1d36'; ctx.font = '900 22px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`TOPLAM ALACAĞIN (${tl(topAlacak)}) GECİKME SÜRESİNE GÖRE DAĞILIMI`, 74, y + 44);
+  ctx.fillStyle = '#64748b'; ctx.font = '600 16px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`Toplam alacağın %${kritikPay}'i 3 ay ve üzeri gecikmedeki ${grp.k3.adet + grp.k6.adet} daireden oluşmaktadır (İsimler gizlidir).`, 74, y + 72);
+
+  let gy = y + 114;
+  [grp.k6, grp.k3, grp.k1].forEach(g => {
+    const pay = Math.round((g.tl / payRef) * 100);
+    ctx.fillStyle = '#0f172a'; ctx.font = '800 19px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(`${g.ad}  —  ${g.adet} Daire`, 74, gy);
+    ctx.textAlign = 'right'; ctx.fillStyle = g.clr; ctx.font = '900 21px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(`${tl(g.tl)} (%${pay})`, W - 74, gy); ctx.textAlign = 'left';
+
+    roundRectPath(ctx, 74, gy + 12, W - 148, 18, 9); ctx.fillStyle = '#e2e8f0'; ctx.fill();
+    roundRectPath(ctx, 74, gy + 12, Math.max(14, ((W - 148) * pay) / 100), 18, 9); ctx.fillStyle = g.clr; ctx.fill();
+    gy += 72;
+  });
+  y += 358;
+
+  // KMK Resmi Uyarı Kutusu
+  roundRectPath(ctx, 48, y, W - 96, 162, 18);
+  ctx.fillStyle = ton.bg; ctx.fill(); ctx.strokeStyle = ton.br; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = ton.renk; ctx.font = '900 20px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(ton.baslik, 74, y + 40);
+  ctx.fillStyle = '#1e293b'; ctx.font = '600 18.5px -apple-system, Segoe UI, Arial, sans-serif';
+  wrapTextLines(ctx, ton.metin, W - 148).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 74, y + 76 + i * 28));
+  y += 182;
+
+  y = yapilacaklar3AdimCiz(ctx, W, y, dl.raw);
+  y = ozelNotCiz(ctx, W, y, customNote);
+  resmiAltIbanVeKvkkCiz(ctx, W, y, sis, siteAdi, ts);
+
+  const metin = `⚖️ *${siteAdi} — Yıl Sonu Devir & KMK Öncesi Son Çağrı (${dl.etiket})*\n📅 ${ts} · Son Tarih: *${dl.raw}*\n━━━━━━━━━━━━━━━━━━━━\n📊 *Anonim Alacak Yaşlandırması (Toplam: ${tl(topAlacak)}):*\n• 🔴 6+ Ay Kritik: ${grp.k6.adet} daire — ${tl(grp.k6.tl)} (%${Math.round((grp.k6.tl/payRef)*100)})\n• 🟠 3–5 Ay Orta: ${grp.k3.adet} daire — ${tl(grp.k3.tl)} (%${Math.round((grp.k3.tl/payRef)*100)})\n• 🔵 1–2 Ay Kısa: ${grp.k1.adet} daire — ${tl(grp.k1.tl)} (%${Math.round((grp.k1.tl/payRef)*100)})\n\n${ton.metin}\n\n🏦 *IBAN:* ${sis.odemeIban || '-'} (${sis.odemeAlici || siteAdi})`;
+  return { canvas, metin, meta: `KMK & Yaşlandırma · 3+ Ay Payı %${kritikPay} · ${dl.etiket}` };
+}
+
+// YENİ C: 🔎 DÖNEM SONU KAYIT DOĞRULAMA ÇAĞRISI (Unutulan 1-2 Ay / Eksik EFT)
+function canvasKayitDogrulama() {
+  const d = S.data || {}, ozet = d.ozet || {}, analiz = d.analiz || {}, sis = d.sistem || {}, c = S.calc || {};
+  const kat = ozet.kategoriler || {}, kad = analiz.borcKademe || {};
+  const siteAdi = ozet.siteAdi || sis.siteAdi || 'Aykent Sitesi';
+  const dl = sonTarihBilgisiAl();
+  const borcluToplam = (kat.borclu || 0) + (kat.yilTamamDevirVar || 0);
+  const kisaGecikme = kad.k1_2 || 0;
+  const hicGirmeyen = (d.daireler || []).filter(x => (Number(x.girisSayisi) || 0) === 0).length;
+  const customNote = (document.getElementById('stCustomNote') && document.getElementById('stCustomNote').value.trim()) || '';
+  const ts = tarihSaatSimdi();
+
+  const W = 1080, H = customNote ? 1370 : 1295;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+  let y = resmiUstBantCiz(
+    ctx, W, siteAdi, 'DÖNEM SONU MUTABAKAT & KAYIT KONTROLÜ',
+    `${dl.yil} Hesabınız Eksiksiz mi?`,
+    `📅 ${ts}   ·   Resmi Arşiv Kapanışı: ${dl.raw}`,
+    { ust: 'KONTROL İÇİN', ana: dl.etiket, bg: '#1d4ed8' }, '#0e1d36', '#1e3a8a'
+  ) + 24;
+
+  // 3 Dikkat Çekici Bilgi Kutusu
+  const w3 = (W - 96 - 28) / 3;
+  [
+    { lbl: '1–2 Aylık Küçük Bakiye', val: `${kisaGecikme} Daire`, sub: 'Unutulmuş / eksik tarife', bg: '#eff6ff', br: '#93c5fd', vc: '#1d4ed8' },
+    { lbl: 'Bu Ay Ödeme Bekleyen', val: `${analiz.buAyOdemeyenSayisi || 0} Daire`, sub: 'Aralık ayı dahil kontrol', bg: '#fffbeb', br: '#fde68a', vc: '#b45309' },
+    { lbl: 'Linkine Hiç Girmeyen', val: `${hicGirmeyen} Daire`, sub: 'Henüz döküm kontrolü yok', bg: '#ffffff', br: '#cbd5e1', vc: '#0e1d36' }
+  ].forEach((k, idx) => {
+    const x = 48 + idx * (w3 + 14);
+    roundRectPath(ctx, x, y, w3, 138, 18); ctx.fillStyle = k.bg; ctx.fill(); ctx.strokeStyle = k.br; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '800 17px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(k.lbl, x + 20, y + 38);
+    ctx.fillStyle = k.vc; ctx.font = '900 38px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(k.val, x + 20, y + 88);
+    ctx.fillStyle = '#64748b'; ctx.font = '600 15px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(k.sub, x + 20, y + 118);
+  });
+  y += 160;
+
+  // Neden Kontrol Etmelisiniz? (Resmi Liste)
+  roundRectPath(ctx, 48, y, W - 96, 310, 20);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#0e1d36'; ctx.font = '900 22px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`TÜM SAKİNLERİMİZİN ${dl.raw} ÖNCESİ KONTROL ETMESİ GEREKEN 3 DURUM`, 74, y + 46);
+
+  const maddeler = [
+    { ico: '1.', b: 'Açıklamasız veya Farklı İsimden Yapılan EFT / Havaleler:', s: 'Daire numarası yazılmadan gönderilen ödemeler banka ekstresinde eşleşmemiş olabilir.' },
+    { ico: '2.', b: 'Eski Aidat Tutarı veya Atlanan Tek Ay Ödemeleri:', s: `Açık hesabı bulunan ${borcluToplam} dairemizin ${kisaGecikme}'i yalnızca 1–2 aylık küçük farklardan oluşmaktadır.` },
+    { ico: '3.', b: `${dl.yil} Yıl Sonu Resmi PDF Arşivi & Genel Kurul Kaydı:`, s: `${dl.raw} tarihinde hesaplar sabitlenecektir; 12 ayınızın tamamının eksiksiz işlendiğini doğrulayınız.` }
+  ];
+  let my = y + 92;
+  maddeler.forEach(m => {
+    ctx.fillStyle = '#1d4ed8'; ctx.font = '900 20px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(m.ico, 74, my);
+    ctx.fillStyle = '#0f172a'; ctx.font = '800 19px -apple-system, Segoe UI, Arial, sans-serif'; ctx.fillText(m.b, 108, my);
+    ctx.fillStyle = '#475569'; ctx.font = '600 16.5px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText(fitEllipsis(ctx, m.s, W - 170), 108, my + 27);
+    my += 72;
+  });
+  y += 332;
+
+  y = yapilacaklar3AdimCiz(ctx, W, y, dl.raw);
+  y = ozelNotCiz(ctx, W, y, customNote);
+  resmiAltIbanVeKvkkCiz(ctx, W, y, sis, siteAdi, ts);
+
+  const metin = `🔎 *${siteAdi} — ${dl.yil} Dönem Sonu Kayıt Doğrulama Çağrısı (${dl.etiket})*\n📅 Son Tarih: *${dl.raw}*\n━━━━━━━━━━━━━━━━━━━━\n• Açıklamasız EFT, eski tutar veya atlanan 1 ay nedeniyle küçük bakiyeler oluşabilmektedir (${kisaGecikme} daire 1–2 aylık bakiyede).\n• ${dl.raw} yıl sonu arşiv kapanışı öncesi tüm sakinlerimizin kişisel takip linkinden 12 aylık kayıtlarını kontrol etmelerini önemle rica ederiz.\n\n🏦 *IBAN:* ${sis.odemeIban || '-'} (${sis.odemeAlici || siteAdi})`;
+  return { canvas, metin, meta: `Kayıt Doğrulama · ${kisaGecikme} kısa bakiye · ${dl.etiket}` };
+}
+
+// YENİ D: 💡 1 AİDAT NEREYE GİDİYOR & HİZMET SÜREKLİLİĞİ ETKİSİ
+function canvasHizmetEtkisi() {
+  const d = S.data || {}, ozet = d.ozet || {}, kasa = d.kasa || {}, analiz = d.analiz || {}, sis = d.sistem || {}, c = S.calc || {};
+  const siteAdi = ozet.siteAdi || sis.siteAdi || 'Aykent Sitesi';
+  const dl = sonTarihBilgisiAl();
+  const ortAidat = Math.max(100, Number(ozet.ortalamaAylikAidat) || 800);
+  const aktifAy = Math.max(1, Number(ozet.aktifAy) || 12);
+  const topGider = Number(analiz.giderToplam) || Number(kasa.toplamGiden) || 0;
+  const aylikGider = topGider > 0 ? Math.round(topGider / aktifAy) : 0;
+  const kacAyGider = aylikGider > 0 ? (Number(ozet.toplamAlacak || 0) / aylikGider).toFixed(1).replace('.', ',') : '0';
+  const kats = (analiz.giderDagilimi || []).slice(0, 5);
+  const customNote = (document.getElementById('stCustomNote') && document.getElementById('stCustomNote').value.trim()) || '';
+  const ts = tarihSaatSimdi();
+
+  const W = 1080, H = customNote ? 1425 : 1350;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+  let y = resmiUstBantCiz(
+    ctx, W, siteAdi, 'ŞEFFAF BÜTÇE & HİZMET SÜREKLİLİĞİ RAPORU',
+    'Aidatınız Nereye Gidiyor?',
+    `📅 ${ts}   ·   Aylık Aidat: ${tl(ortAidat)}   ·   Kapanış: ${dl.raw}`,
+    { ust: 'YIL SONUNA', ana: dl.etiket, bg: '#0f766e' }, '#0e1d36', '#134e4a'
+  ) + 24;
+
+  // 1. Somut Etki Kutusu (Ödenmeyen Alacak = Kaç Aylık Gider)
+  roundRectPath(ctx, 48, y, W - 96, 152, 20);
+  ctx.fillStyle = '#fff5f5'; ctx.fill(); ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#991b1b'; ctx.font = '800 18px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText('ÖDENMEMİŞ AİDAT ALACAĞININ SİTE İŞLETME BÜTÇESİNE ETKİSİ', 74, y + 38);
+  ctx.fillStyle = '#dc2626'; ctx.font = '900 32px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(aylikGider > 0 ? `${tl(ozet.toplamAlacak)} Alacak ≈ ${kacAyGider} Aylık Site Gideri` : `Toplam Ödenmemiş Alacak: ${tl(ozet.toplamAlacak)}`, 74, y + 84);
+  ctx.fillStyle = '#7f1d1d'; ctx.font = '600 17px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(aylikGider > 0 ? `Sitemizin ortalama aylık işletme gideri ${tl(aylikGider)} olup, açık alacakların yıl sonuna kadar kapanması büyük önem taşımaktadır.` : 'Ortak giderlerimizin aksamaması ve yeni yıla ek bütçe çıkmaması için borçların yıl sonuna kadar kapanması önemlidir.', 74, y + 122);
+  y += 174;
+
+  // 2. 1 Aylık Aidatın Gerçek Gider Oranlarına Göre Dağılımı
+  roundRectPath(ctx, 48, y, W - 96, 360, 20);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#0e1d36'; ctx.font = '900 22px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`ÖDEDİĞİNİZ 1 AYLIK AİDATIN (${tl(ortAidat)}) HARCAMA DAĞILIMI`, 74, y + 44);
+  ctx.fillStyle = '#64748b'; ctx.font = '600 15.5px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`${dl.yil} yılı gerçek gider kalemlerimizin yüzdelik oranlarına göre hesaplanmıştır.`, 74, y + 70);
+
+  const gColors = ['#0e1d36', '#d4a843', '#2563eb', '#16a34a', '#dc2626'];
+  let gy = y + 112;
+  if (!kats.length) {
+    ctx.fillStyle = '#64748b'; ctx.font = '600 19px -apple-system, Segoe UI, Arial, sans-serif';
+    ctx.fillText('Gider kategorisi detayı henüz girilmemiş.', 74, gy + 20);
+  } else {
+    kats.forEach((g, i) => {
+      const payTL = Math.round((ortAidat * (Number(g.oran) || 0)) / 100);
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 18.5px -apple-system, Segoe UI, Arial, sans-serif';
+      ctx.fillText(g.kategori, 74, gy);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#0e1d36'; ctx.font = '900 19px -apple-system, Segoe UI, Arial, sans-serif';
+      ctx.fillText(`${tl(payTL)} (%${g.oran})`, W - 74, gy); ctx.textAlign = 'left';
+      roundRectPath(ctx, 74, gy + 10, W - 148, 13, 6.5); ctx.fillStyle = '#e2e8f0'; ctx.fill();
+      roundRectPath(ctx, 74, gy + 10, Math.max(12, ((W - 148) * g.oran) / 100), 13, 6.5); ctx.fillStyle = gColors[i % gColors.length]; ctx.fill();
+      gy += 50;
+    });
+  }
+  y += 382;
+
+  y = yapilacaklar3AdimCiz(ctx, W, y, dl.raw);
+  y = ozelNotCiz(ctx, W, y, customNote);
+  resmiAltIbanVeKvkkCiz(ctx, W, y, sis, siteAdi, ts);
+
+  const metin = `💡 *${siteAdi} — Aidat Harcama Dağılımı & Yıl Sonu Hatırlatması (${dl.etiket})*\n📅 ${ts} · Son Tarih: *${dl.raw}*\n━━━━━━━━━━━━━━━━━━━━\n• Ödenmemiş *${tl(ozet.toplamAlacak)}* alacak, sitemizin yaklaşık *${kacAyGider} aylık* ortalama işletme giderine eşittir.\n\n📌 *1 Aylık Aidat (${tl(ortAidat)}) Dağılımı:*\n` +
+    kats.map(g => `• ${g.kategori}: ${tl(Math.round(ortAidat * g.oran / 100))} (%${g.oran})`).join('\n') +
+    `\n\n🏦 *IBAN:* ${sis.odemeIban || '-'} (${sis.odemeAlici || siteAdi})`;
+  return { canvas, metin, meta: `Hizmet Etkisi · ${kacAyGider} aylık gider karşılığı · ${dl.etiket}` };
+}
+
+// YENİ E: 🏦 RESMİ HIZLI ÖDEME & KAPANIŞ KARTI (Sıfır Bahane Kartı)
+function canvasResmiOdemeKarti() {
+  const d = S.data || {}, ozet = d.ozet || {}, sis = d.sistem || {}, c = S.calc || {};
+  const kat = ozet.kategoriler || {};
+  const siteAdi = ozet.siteAdi || sis.siteAdi || 'Aykent Sitesi';
+  const dl = sonTarihBilgisiAl();
+  const borcluToplam = (kat.borclu || 0) + (kat.yilTamamDevirVar || 0);
+  const ton = resmiTonMetniAl(borcluToplam, dl);
+  const customNote = (document.getElementById('stCustomNote') && document.getElementById('stCustomNote').value.trim()) || '';
+  const ts = tarihSaatSimdi();
+
+  const W = 1080, H = customNote ? 1245 : 1170;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+  let y = resmiUstBantCiz(
+    ctx, W, siteAdi, 'RESMİ AİDAT ÖDEME BİLGİ KARTI',
+    `${dl.yil} Yıl Sonu Ödeme Bilgileri`,
+    `📅 ${ts}   ·   Son Ödeme Tarihi: ${dl.raw}`,
+    { ust: 'KALAN SÜRE', ana: dl.etiket, bg: '#b45309' }
+  ) + 26;
+
+  // Büyük, Net Banka Bilgi Kartı
+  roundRectPath(ctx, 48, y, W - 96, 300, 22);
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#d4a843'; ctx.lineWidth = 3; ctx.stroke();
+
+  ctx.fillStyle = '#64748b'; ctx.font = '800 17px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText('RESMİ BANKA HESAP ALICISI', 80, y + 46);
+  ctx.fillStyle = '#0e1d36'; ctx.font = '900 30px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(sis.odemeAlici || `${siteAdi} Yönetimi`, 80, y + 86);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '800 17px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText('IBAN NUMARASI', 80, y + 136);
+  roundRectPath(ctx, 76, y + 148, W - 152, 62, 14);
+  ctx.fillStyle = '#0e1d36'; ctx.fill();
+  ctx.fillStyle = '#f4d47c'; ctx.font = '900 28px monospace, Segoe UI, Arial, sans-serif';
+  ctx.fillText(sis.odemeIban || 'IBAN tanımlı değil', 98, y + 189);
+
+  ctx.fillStyle = '#64748b'; ctx.font = '800 16px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText('ZORUNLU HAVALE / EFT AÇIKLAMA FORMATI', 80, y + 244);
+  ctx.fillStyle = '#15803d'; ctx.font = '900 22px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText('Örnek:  A BLOK D:12 — AD SOYAD AİDAT ÖDEMESİ', 80, y + 278);
+  y += 322;
+
+  // Kısa resmi not
+  roundRectPath(ctx, 48, y, W - 96, 134, 18);
+  ctx.fillStyle = ton.bg; ctx.fill(); ctx.strokeStyle = ton.br; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = ton.renk; ctx.font = '900 19px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(ton.baslik, 74, y + 36);
+  ctx.fillStyle = '#1e293b'; ctx.font = '600 18px -apple-system, Segoe UI, Arial, sans-serif';
+  wrapTextLines(ctx, ton.metin, W - 148).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, 74, y + 68 + i * 26));
+  y += 154;
+
+  y = yapilacaklar3AdimCiz(ctx, W, y, dl.raw);
+  y = ozelNotCiz(ctx, W, y, customNote);
+
+  ctx.fillStyle = '#0e1d36'; ctx.fillRect(0, H - 72, W, 72);
+  ctx.fillStyle = '#f4d47c'; ctx.font = '700 17px -apple-system, Segoe UI, Arial, sans-serif';
+  ctx.fillText(`${siteAdi} Yönetimi · 6698 sayılı KVKK uyumlu genel ödeme duyurusu · ${ts}`, 48, H - 30);
+
+  const metin = `🏦 *${siteAdi} — Resmi Aidat Ödeme Bilgileri (${dl.etiket})*\n📅 Son Ödeme Tarihi: *${dl.raw}*\n━━━━━━━━━━━━━━━━━━━━\n👤 *Alıcı:* ${sis.odemeAlici || siteAdi}\n💳 *IBAN:* ${sis.odemeIban || '-'}\n✍️ *Açıklama Örneği:* A BLOK D:12 - Ad Soyad Aidat\n\n✅ *3 Adımda Hızlı Kapanış:*\n1️⃣ Kişisel linkinizden borcunuzu görün.\n2️⃣ Açıklama yazarak ödemenizi yapın.\n3️⃣ Panelden *"Ödeme Yaptım, Haber Ver"* butonuna basın.`;
+  return { canvas, metin, meta: `Resmi Ödeme Kartı · ${dl.etiket} (${dl.raw})` };
 }
 
 // -------------------------------------------------------------------------
@@ -3569,15 +4137,20 @@ function canvasZiyaretTakip() {
 // -------------------------------------------------------------------------
 function studyoCanvasUret() {
   switch (STUDIO.aktifId) {
-    case 'ultraSade':    return canvasUltraSade();
-    case 'detayliBorc':  return canvasDetayliBorc();
-    case 'siteUyari':    return canvasSiteUyari();
-    case 'kritikRisk':   return canvasKritikRisk();
-    case 'blokKarne':    return canvasBlokKarne();
-    case 'kasaGider':    return canvasKasaGider();
-    case 'tesekkur':     return canvasTesekkur();
-    case 'ziyaretTakip': return canvasZiyaretTakip();
-    default:             return canvasUltraSade();
+    case 'yilSonuKapanis':  return canvasYilSonuKapanis();
+    case 'kmkSonCagri':     return canvasKmkSonCagri();
+    case 'kayitDogrulama':  return canvasKayitDogrulama();
+    case 'hizmetEtkisi':    return canvasHizmetEtkisi();
+    case 'resmiOdemeKarti': return canvasResmiOdemeKarti();
+    case 'ultraSade':       return canvasUltraSade();
+    case 'detayliBorc':     return canvasDetayliBorc();
+    case 'siteUyari':       return canvasSiteUyari();
+    case 'kritikRisk':      return canvasKritikRisk();
+    case 'blokKarne':       return canvasBlokKarne();
+    case 'kasaGider':       return canvasKasaGider();
+    case 'tesekkur':        return canvasTesekkur();
+    case 'ziyaretTakip':    return canvasZiyaretTakip();
+    default:                return canvasYilSonuKapanis();
   }
 }
 
@@ -3632,7 +4205,7 @@ function studyoPaylas() {
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: 'Aykent Sitesi İstatistik Görseli',
+          title: 'Aykent Sitesi Resmi Bülten Görseli',
           text: r.meta
         });
         toast('✅ Görsel paylaşıldı!');
@@ -3648,7 +4221,7 @@ function studyoPaylas() {
 
 function studyoMetinKopyala() {
   const r = studyoCanvasUret();
-  navigator.clipboard.writeText(r.metin).then(() => toast('📋 Özet metin panoya kopyalandı!')).catch(() => prompt('Kopyalayın:', r.metin));
+  navigator.clipboard.writeText(r.metin).then(() => toast('📋 Resmi duyuru metni panoya kopyalandı!')).catch(() => prompt('Kopyalayın:', r.metin));
 }
 
 function studyoWhatsapp(kendime) {
