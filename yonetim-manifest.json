@@ -2,7 +2,7 @@
   "id": "./yonetim.html",
   "name": "Aykent Sitesi — Yönetim Paneli",
   "short_name": "Aykent Yönetim",
-  "description": "Aykent Sitesi aidat takibi, borç istatistikleri ve resmi PNG bülten stüdyosu.",
+  "description": "Aykent Sitesi aidat takibi, borç istatistikleri ve sıfır-kaydırmalı resmi PNG Görsel Stüdyosu (v5.0.0).",
   "start_url": "./yonetim.html",
   "scope": "./",
   "display": "standalone",
