@@ -11,7 +11,7 @@
   <link rel="manifest" href="yonetim-manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-yonetim-192.png" />
   <link rel="apple-touch-icon" href="icon-yonetim-192.png" />
-  <title>Aykent Sitesi — Yönetim Paneli (v5.0.0)</title>
+  <title>Aykent Sitesi — Yönetim Paneli (v5.0.1)</title>
   <style>
     :root {
       --navy: #0e1d36;
@@ -527,7 +527,7 @@
       gap: 4px;
     }
 
-    /* ==================== SIFIR KAYDIRMALI GÖRSEL STÜDYOSU (v5.0.0) ==================== */
+    /* ==================== SIFIR KAYDIRMALI GÖRSEL STÜDYOSU (v5.0.1) ==================== */
     body.studio-lock {
       overflow: hidden;
       height: 100dvh;
@@ -572,7 +572,10 @@
     .st-top-bar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      width: 100%;
+      min-width: 0;
       flex-shrink: 0;
     }
     .st-seg {
@@ -603,16 +606,52 @@
       background: #15803d;
       color: #ffffff;
     }
+    .st-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .st-step-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .st-step-btn:active { transform: scale(0.94); background: #eef2f8; }
+    .st-step-cnt {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #334155;
+      min-width: 30px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
     .st-rail {
       display: flex;
+      align-items: center;
       gap: 6px;
+      width: 100%;
+      min-width: 0;
       overflow-x: auto;
-      padding: 2px 1px;
-      scrollbar-width: none;
+      overflow-y: hidden;
+      padding: 2px 2px 4px;
       flex-shrink: 0;
+      touch-action: pan-x;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
     }
-    .st-rail::-webkit-scrollbar { display: none; }
+    .st-rail::-webkit-scrollbar { height: 4px; }
+    .st-rail::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
     .st-chip {
       display: inline-flex;
       align-items: center;
@@ -1256,17 +1295,24 @@
       </div>
     </section>
 
-    <!-- ==================== 3. SEKME: SIFIR KAYDIRMALI GÖRSEL STÜDYOSU (v5.0.0) ==================== -->
+    <!-- ==================== 3. SEKME: SIFIR KAYDIRMALI GÖRSEL STÜDYOSU (v5.0.1) ==================== -->
     <section id="tab-gorseller" class="tab-panel">
       <div class="st-shell">
-        <!-- ÜST KATEGORİ + YATAY KAYAN ŞABLON ŞERİDİ -->
+        <!-- SATIR 1: KATEGORİ SEÇİMİ + HIZLI ÖNCEKİ / SONRAKİ ŞABLON GEÇİŞİ -->
         <div class="st-top-bar">
           <div class="st-seg">
             <button type="button" class="st-seg-btn pub active" id="stCatPub" onclick="studyoKategoriSec('pub')">📢 Grup (8)</button>
             <button type="button" class="st-seg-btn" id="stCatAdm" onclick="studyoKategoriSec('adm')">🏛️ Yönetici (5)</button>
           </div>
-          <div class="st-rail" id="studioRail" style="flex:1;"></div>
+          <div class="st-stepper">
+            <button type="button" class="st-step-btn" onclick="studyoAdimGit(-1)" title="Önceki Görsel">◀</button>
+            <span class="st-step-cnt" id="stStepCount">1/8</span>
+            <button type="button" class="st-step-btn" onclick="studyoAdimGit(1)" title="Sonraki Görsel">▶</button>
+          </div>
         </div>
+
+        <!-- SATIR 2: TAM GENİŞLİKTE YATAY KAYAN ŞABLON ŞERİDİ -->
+        <div class="st-rail" id="studioRail"></div>
 
         <!-- MİKRO KONTROL ÇUBUĞU (TEK DOKUNUŞ) -->
         <div class="st-micro" id="studioMicroBar">
@@ -1461,7 +1507,7 @@
   </nav>
 </div>
 
-<!-- ==================== GÖRSEL STÜDYOSU AYAR ÇEKMECESİ (v5.0.0) ==================== -->
+<!-- ==================== GÖRSEL STÜDYOSU AYAR ÇEKMECESİ (v5.0.1) ==================== -->
 <div id="studioSettingsModal" class="modal-backdrop no-print" onclick="if(event.target===this) studyoAyarKapat()">
   <div class="modal-dialog" style="max-width:480px;">
     <div class="modal-bar">
@@ -1599,7 +1645,7 @@
 
 <script>
 // =========================================================================
-// AYKENT SİTESİ — YÖNETİM PANELİ (v5.0.0)
+// AYKENT SİTESİ — YÖNETİM PANELİ (v5.0.1)
 // ⚠️ TEK AYAR: Canlı Aykent Apps Script Web Uygulaması (/exec) adresini buraya yapıştır.
 // =========================================================================
 const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycbyYZv0MqrPYX2wCXQhiv83nZA8TfzhjN7QEP98LKQFGjUgnBjng96ngUxT_cLbH_W-L/exec';
@@ -2634,7 +2680,7 @@ function autoPdfToggle() {
 // Otomatik oturum geri yükleme
 
 // =========================================================================
-// 📲 PWA UYGULAMA YÜKLEME & SERVICE WORKER MOTORU (v5.0.0)
+// 📲 PWA UYGULAMA YÜKLEME & SERVICE WORKER MOTORU (v5.0.1)
 // =========================================================================
 let _deferredPwaPrompt = null;
 
@@ -2721,7 +2767,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 
 // =========================================================================
-// 🎨 AYKENT RESMİ PNG GÖRSEL STÜDYOSU v5.0.0
+// 🎨 AYKENT RESMİ PNG GÖRSEL STÜDYOSU v5.0.1
 // • Sıfır Kaydırma (100dvh) + Yatay Şablon Şeridi
 // • Otomatik Sıkı Yükseklik (Sıfır Ölü Boşluk!) + İsteğe Bağlı 4:5 / 1:1
 // • Kibar "Siz" Dili + "Açık Bakiye / Ödeme Bekleyen" + Link Talep Şeridi
@@ -2832,25 +2878,22 @@ function resmiTonMetniAl(acikSayi, dl) {
 // DİNAMİK YÜKSEKLİK + İSTEĞE BAĞLI 4:5 / 1:1 TUVAL SARICISI (SIFIR ÖLÜ BOŞLUK!)
 function dinamikTuvalOlustur(W, bgRenk, cizimFn) {
   const mode = stVal('stHeightMode', 'auto');
-  // 1. Geçiş: İçeriğin gerçek yüksekliğini ölç (2400px geçici tuvalde çiz)
-  const tmp = document.createElement('canvas');
-  tmp.width = W; tmp.height = 2400;
-  const tctx = tmp.getContext('2d');
-  tctx.fillStyle = bgRenk; tctx.fillRect(0, 0, W, tmp.height);
-  const contentH = Math.ceil(cizimFn(tctx, W));
+  // 1. Geçiş: Hafif ölçüm tuvalinde içeriğin tam yüksekliğini hesapla (sınırsız satır desteği)
+  const measureCv = document.createElement('canvas');
+  measureCv.width = 16; measureCv.height = 16;
+  const mctx = measureCv.getContext('2d');
+  const contentH = Math.max(300, Math.ceil(Number(cizimFn(mctx, W)) || 900));
 
-  // Hedef yükseklik
-  let targetH = contentH + 22;
+  let targetH = contentH + 24;
   if (mode === '4x5') targetH = Math.max(1350, contentH + 24);
   else if (mode === '1x1') targetH = Math.max(1080, contentH + 24);
 
+  // 2. Geçiş: Gerçek boyuttaki hedef tuvale net ve kesintisiz çiz
   const out = document.createElement('canvas');
   out.width = W; out.height = targetH;
   const ctx = out.getContext('2d');
   ctx.fillStyle = bgRenk; ctx.fillRect(0, 0, W, targetH);
-
-  // Eğer sabit modda ekstra boşluk kaldıysa içeriği ortadan değil doğal üst hizayla + alt boşluğu dengeli keserek bas
-  ctx.drawImage(tmp, 0, 0, W, Math.min(contentH + 22, targetH), 0, 0, W, Math.min(contentH + 22, targetH));
+  cizimFn(ctx, W);
   return out;
 }
 
@@ -3752,14 +3795,31 @@ function studyoHazirla() {
   if (bPub) bPub.classList.toggle('active', STUDIO.kategori === 'pub');
   if (bAdm) bAdm.classList.toggle('active', STUDIO.kategori === 'adm');
 
+  const items = GORSEL_SABLONLARI.filter(t => STUDIO.kategori === 'pub' ? t.pub : !t.pub);
+  const aktifIdx = Math.max(0, items.findIndex(t => t.id === STUDIO.aktifId));
+  const cntEl = document.getElementById('stStepCount');
+  if (cntEl) cntEl.textContent = `${aktifIdx + 1}/${items.length}`;
+
   const rail = document.getElementById('studioRail');
   if (rail) {
-    const items = GORSEL_SABLONLARI.filter(t => STUDIO.kategori === 'pub' ? t.pub : !t.pub);
     rail.innerHTML = items.map(t => `
       <button type="button" class="st-chip ${t.id === STUDIO.aktifId ? 'active' : ''}" onclick="studyoSablonSec('${t.id}')">
         <span>${t.ico}</span><span>${esc(t.ad)}</span>
       </button>
     `).join('');
+    const actBtn = rail.querySelector('.st-chip.active');
+    if (actBtn && actBtn.scrollIntoView) {
+      try { actBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+    }
+    if (!rail.dataset.wheelBound) {
+      rail.dataset.wheelBound = '1';
+      rail.addEventListener('wheel', (ev) => {
+        if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
+          ev.preventDefault();
+          rail.scrollLeft += ev.deltaY;
+        }
+      }, { passive: false });
+    }
   }
 
   const dInp = document.getElementById('stDeadline');
@@ -3830,6 +3890,16 @@ function studyoKategoriSec(kat) {
 
 function studyoSablonSec(id) {
   STUDIO.aktifId = id;
+  studyoHazirla();
+  studyoOnizle();
+}
+
+function studyoAdimGit(delta) {
+  const items = GORSEL_SABLONLARI.filter(t => STUDIO.kategori === 'pub' ? t.pub : !t.pub);
+  if (!items.length) return;
+  const cur = Math.max(0, items.findIndex(t => t.id === STUDIO.aktifId));
+  const next = (cur + delta + items.length) % items.length;
+  STUDIO.aktifId = items[next].id;
   studyoHazirla();
   studyoOnizle();
 }
@@ -3913,15 +3983,23 @@ function studyoCanvasUret() {
 }
 
 function studyoOnizle() {
-  if (!S.data) return;
-  const r = studyoCanvasUret();
-  STUDIO.sonCanvas = r.canvas;
-  STUDIO.sonOzetMetin = r.metin;
-  STUDIO.sonMeta = r.meta;
-  const img = document.getElementById('studioPreviewImg');
-  if (img) img.src = r.canvas.toDataURL('image/png');
   const info = document.getElementById('studioMetaInfo');
-  if (info) info.textContent = r.meta;
+  if (!S.data) {
+    if (info) info.textContent = 'Veriler yükleniyor...';
+    return;
+  }
+  try {
+    const r = studyoCanvasUret();
+    STUDIO.sonCanvas = r.canvas;
+    STUDIO.sonOzetMetin = r.metin;
+    STUDIO.sonMeta = r.meta;
+    const img = document.getElementById('studioPreviewImg');
+    if (img) img.src = r.canvas.toDataURL('image/png');
+    if (info) info.textContent = r.meta;
+  } catch (err) {
+    if (info) info.textContent = '⚠️ Önizleme hatası: ' + (err && err.message ? err.message : 'Bilinmeyen hata');
+    toast('❌ Görsel oluşturulurken hata: ' + (err && err.message ? err.message : err), 4500);
+  }
 }
 
 function studyoDosyaAdi() {
@@ -3990,6 +4068,7 @@ function studyoWhatsapp(kendime) {
 }
 
 (function init() {
+  studyoHazirla();
   if (S.musteri) {
     document.getElementById('siteCodeField').style.display = 'block';
     document.getElementById('siteCodeInput').value = S.musteri;
