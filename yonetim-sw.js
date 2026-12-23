@@ -1,6 +1,6 @@
-// Aykent Yönetim Paneli — PWA Service Worker (v5.0.0)
+// Aykent Yönetim Paneli — PWA Service Worker (v4.9.1)
 // Strateji: Ağ öncelikli (Network-First) — canlı mali veriler asla bayatlamaz.
-const CACHE_NAME = 'aykent-yonetim-v50';
+const CACHE_NAME = 'aykent-yonetim-v491';
 const ASSETS = [
   './yonetim.html',
   './yonetim-manifest.json',
